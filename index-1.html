@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b50">
+<meta name="color-scheme" content="light dark">
+<title>FarmSphere AI</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"FarmSphere AI","short_name":"FarmSphere","start_url":".","display":"standalone","background_color":"%23f3f6f4","theme_color":"%230f6b50","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>'
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<style>
+:root{--green:#0f6b50;--green-soft:#e3f3ec;--navy:#14304a;--bg:#f3f6f4;--card:#fff;--field:#f7faf8;--subtle:#eef2f0;--text:#11243a;--muted:#55677a;--line:#dce5e0;--red:#b3261e;--red-soft:#fde8e6;--amber:#8a5300;--amber-soft:#fff1d6;--on:#fff;--r:12px;--sh:0 1px 3px rgb(16 40 60 / .1);--shm:0 6px 18px rgb(16 40 60 / .13)}
+@media(prefers-color-scheme:dark){:root{--green:#4cc29b;--green-soft:#12372c;--bg:#0c1511;--card:#141f1a;--field:#101a16;--subtle:#1a2822;--text:#e6efea;--muted:#9bb0a5;--line:#263630;--red:#ff8b82;--red-soft:#3a1a18;--amber:#f0b64f;--amber-soft:#3a2c10;--on:#06261c;--sh:0 1px 3px rgb(0 0 0 / .5)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.55;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil",sans-serif;-webkit-font-smoothing:antialiased}
+h1{font-size:clamp(1.4rem,1.1rem + 1.2vw,1.9rem);line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:1.1rem;margin:0 0 12px}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 4px;color:var(--green)}
+a{color:var(--green)}small,.muted,.hint{color:var(--muted)}small{display:inline-block}
+.hint{font-size:.85rem;margin:-6px 0 12px}
+label{display:block;font-weight:600;font-size:.85rem;color:var(--muted)}
+input,select{display:block;width:100%;margin-top:6px;padding:10px 12px;min-height:46px;font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:var(--r)}
+input:focus,select:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
+:focus-visible{outline:3px solid #d99200;outline-offset:2px}input:focus-visible,select:focus-visible,.page:focus{outline:0}
+.check{display:flex;align-items:center;gap:10px;font-weight:500;font-size:.95rem;color:var(--text);min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--green);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:9px 18px;font:inherit;font-weight:650;text-decoration:none;white-space:nowrap;cursor:pointer;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);transition:transform .12s,border-color .15s,box-shadow .15s}
+.btn:hover{border-color:var(--green);box-shadow:var(--shm)}.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(135deg,var(--green),#1b7a8f);color:var(--on);border:0}
+.btn:disabled{opacity:.55;cursor:wait}.btn.minus{color:var(--red)}.btn.plus{color:var(--green)}
+.wide{width:100%}.grow{flex:1}
+.link{background:none;border:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;min-height:44px;padding:4px 8px;color:inherit}.danger{color:var(--red)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}.row.between{justify-content:space-between;margin:0 0 12px}
+.error{color:var(--red);font-weight:600;font-size:.9rem;margin:8px 0;min-height:1.2em}
+.auth{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(900px 500px at 10% 0%,#1b7a5d55,transparent),linear-gradient(135deg,#0a4636,#10283d)}
+.auth-card{display:grid;grid-template-columns:1fr 1.15fr;width:min(920px,100%);background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgb(0 0 0 / .4)}
+.auth-side{padding:44px 34px;color:#fff;background:linear-gradient(160deg,#17604b,#1c3a54)}
+.auth-side h1{font-size:1.8rem;margin-top:24px}.auth-side p{opacity:.88}
+.auth-side ul{list-style:none;padding:0;margin:32px 0 0}
+.auth-side li{padding:12px 14px;margin-bottom:10px;background:rgb(255 255 255 / .1);border:1px solid rgb(255 255 255 / .12);border-radius:var(--r)}
+.auth-side li span{margin-right:8px}
+.pill{display:inline-block;padding:6px 14px;background:rgb(255 255 255 / .16);border-radius:99px;font-size:.7rem;font-weight:700;letter-spacing:.12em}
+.auth-form{padding:44px 40px}.auth-form label{margin-bottom:12px}.auth-form .check{margin:0}
+.switch{text-align:center;margin:16px 0 0;color:var(--muted)}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--text);text-decoration:none;white-space:nowrap}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:10px 24px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--sh)}
+.top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav a{padding:9px 14px;border-radius:99px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;white-space:nowrap}
+.top nav a:hover{background:var(--subtle);color:var(--text)}.top nav a[aria-current]{background:var(--green);color:var(--on)}
+.top #logout{margin-left:auto;min-height:40px;box-shadow:none}.top nav+#logout{margin-left:0}
+.page{width:min(1040px,100%);margin:0 auto;padding:24px 16px 72px;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.panel{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:var(--sh)}
+.panel.narrow{max-width:660px;margin-inline:auto}
+.step{margin:0 0 4px;color:var(--green);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.farm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.farm{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 8px;font:inherit;font-weight:700;color:inherit;background:var(--subtle);border:2px solid transparent;border-radius:18px;cursor:pointer;transition:transform .15s,border-color .15s}
+.farm:hover{border-color:var(--line);transform:translateY(-2px)}
+.farm[aria-pressed=true]{border-color:var(--green);background:var(--green-soft)}
+.farm[aria-pressed=true]::after{content:"✓ Selected";font-size:.78rem;color:var(--green)}
+.emoji{font-size:2.4rem;line-height:1.2}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0;min-width:0}
+legend{font-weight:800;font-size:1.15rem;padding:12px 0 4px;float:left;width:100%}legend+*{clear:both}
+.variety-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.other{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:16px}
+.module{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s,border-color .18s}
+.module:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:var(--shm)}
+.module .emoji{display:inline-grid;place-items:center;width:56px;height:56px;font-size:1.8rem;background:var(--green-soft);border-radius:var(--r)}
+.module h2{margin:12px 0 0}.module p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.animal{display:flex;gap:12px;align-items:center;padding:14px;background:var(--subtle);border-radius:var(--r)}
+.animal .emoji{font-size:2rem}.animal small{display:block}.animal p{margin:4px 0 0;font-weight:700;color:var(--green)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{font:inherit;font-size:.92rem;padding:8px 16px;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.tab:hover{border-color:var(--green)}.tab[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on);font-weight:650}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--subtle)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:color-mix(in srgb,var(--green) 5%,transparent)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--green);font-weight:600}.down{color:var(--red);font-weight:600}
+.adjust{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.adjust input{width:110px;margin:0}.adjust .btn{min-height:44px;box-shadow:none}
+.empty{color:var(--muted);margin:0;padding:16px;text-align:center;background:var(--subtle);border-radius:var(--r)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--subtle);color:var(--muted)}
+.badge.late{background:var(--red-soft);color:var(--red)}.badge.warn{background:var(--amber-soft);color:var(--amber)}
+.total{display:flex;gap:16px;align-items:center;color:#fff;border:0;background:linear-gradient(135deg,#0f6b50,#14304a)}
+.total p{margin:0;opacity:.85}.total strong{font-size:2.8rem;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.alert{padding:12px 16px;margin:0 0 16px;border-radius:var(--r);background:var(--red-soft);color:var(--red);font-weight:600}
+.alert.soft{background:var(--amber-soft);color:var(--amber);font-weight:500}
+.alert ul{margin:6px 0 0;padding-left:20px}
+.notice{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 12px;width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:var(--r);background:var(--navy);color:#fff;box-shadow:var(--shm);opacity:0;pointer-events:none;z-index:20;transition:opacity .2s,translate .2s}
+#toast.show{opacity:1;translate:-50% 0}#toast.bad{background:var(--red);color:#fff}
+tfoot th{border-top:2px solid var(--text);background:var(--card);color:var(--text);font-size:.9rem;text-transform:none;letter-spacing:0}
+.report-table th{vertical-align:bottom}
+.status{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--amber-soft);color:var(--amber);font-size:.75rem;font-weight:700}
+.status.done{background:var(--green-soft);color:var(--green)}
+.weather-current{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.weather-stat{padding:16px;background:var(--subtle);border-radius:var(--r)}
+.weather-stat strong{display:block;font-size:1.35rem}
+.forecast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.forecast-day{padding:14px;background:var(--subtle);border-radius:var(--r);text-align:center}
+.forecast-day strong{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{@page{size:landscape;margin:12mm}
+:root{--bg:#fff;--card:#fff;--text:#000;--muted:#333;--line:#bbb;--subtle:#eee}
+.top,.no-print,#toast{display:none!important}body{background:#fff;color:#000}
+.page{width:100%;padding:0;animation:none}.panel{border:0;padding:0;box-shadow:none}
+.table-wrap{overflow:visible;border:0}th,td{font-size:11pt;padding:6px 4px}.num{white-space:normal}}
+@media screen and (max-width:720px){
+.auth-card{grid-template-columns:1fr}.auth-side{padding:24px}.auth-side ul,.auth-side p{display:none}
+.auth-side h1{font-size:1.3rem;margin:12px 0 0}.auth-form{padding:24px}
+.top{padding:10px 16px}
+.top nav{position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;gap:2px;flex-wrap:wrap;max-height:116px;overflow-y:auto;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+.top nav a{flex:1 0 calc(16.66% - 4px);text-align:center;padding:7px 2px;font-size:.68rem;border-radius:var(--r);white-space:normal;line-height:1.15}
+.page{padding-bottom:140px}#toast{bottom:130px}
+.modules,.other,.variety-grid{grid-template-columns:1fr}.panel{padding:16px}.total strong{font-size:2.3rem}}
+.spark{width:100%;max-width:420px;height:56px;display:block}
+.netbadge{position:fixed;left:12px;bottom:12px;z-index:9;display:none;background:var(--amber-soft);color:var(--amber);padding:10px 14px;border-radius:var(--r);box-shadow:var(--shm);font-weight:600;max-width:340px}
+.netbadge.show{display:block}
+.alert.soft strong{display:block;margin-bottom:4px}
+.offline-badge{display:none}
+.offline-badge.on{display:inline-block}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Please enable JavaScript to use FarmSphere AI.</noscript>
+<script>
+/* ===== Data ===== */
+const FARMS = [
+  { id: 'dairy', name: 'Dairy Farm', icon: '🐄', unit: 'head', varieties: ['Cow', 'Buffalo', 'Jersey Cow', 'Holstein Friesian', 'Gir', 'Sahiwal'] },
+  { id: 'poultry', name: 'Poultry Farm', icon: '🐓', unit: 'birds', varieties: ['Hen / Chicken', 'Duck', 'Quail', 'Turkey', 'Goose', 'Emu'] },
+  { id: 'goat', name: 'Goat Farm', icon: '🐐', unit: 'goats', varieties: ['Boer', 'Jamunapari', 'Sirohi', 'Barbari'] },
+  { id: 'sheep', name: 'Sheep Farm', icon: '🐑', unit: 'sheep', varieties: ['Merino', 'Dorper', 'Rambouillet'] },
+  { id: 'pig', name: 'Pig Farm', icon: '🐖', unit: 'pigs', varieties: ['Large White Yorkshire', 'Landrace', 'Duroc'] },
+  { id: 'rabbit', name: 'Rabbit Farm', icon: '🐇', unit: 'rabbits', varieties: ['New Zealand White', 'Angora', 'Dutch'] },
+  { id: 'fish', name: 'Fish Farm', icon: '🐟', unit: 'fish', varieties: ['Rohu', 'Catla', 'Common Carp', 'Tilapia', 'Pangasius'] },
+  { id: 'other', name: 'Other Farm', icon: '🐾', unit: 'animals', varieties: [] }
+];
+const STOCK_UNITS = ['kg', 'g', 'quintal', 'tonne', 'litre', 'ml', 'bag', 'bundle', 'packet', 'piece'];
+
+/* ===== Store (localStorage with in-memory fallback and cache) ===== */
+const KEY = 'farmsphere.v1';
+let memory = null, cache = null;
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const Store = {
+  all() {
+    if (memory) return memory;
+    if (cache) return cache;
+    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.users) return (cache = d); } catch (e) { /* blocked or unreadable */ }
+    return { users: {}, session: null };
+  },
+  write(d) {
+    cache = d;
+    try { localStorage.setItem(KEY, JSON.stringify(d)); memory = null; return true; }
+    catch (e) { memory = d; toast('Browser storage is unavailable or full. Changes will be lost on reload.', true); return false; }
+  },
+  user() {
+    const d = this.all(), u = has(d.users, d.session) ? d.users[d.session] : null;
+    if (u) {
+      ['stock', 'stockLog', 'counts', 'care'].forEach(k => (u[k] = u[k] || {}));
+      ['tasks', 'finance', 'production', 'sales'].forEach(k => { if (!Array.isArray(u[k])) u[k] = []; });
+      if (typeof u.weatherLocation !== 'string') u.weatherLocation = '';
+      if (u.lang !== 'hi') u.lang = 'en';
+      if (typeof u.lastBackup !== 'string') u.lastBackup = null;
+    }
+    return u;
+  },
+  update(fn) { const d = this.all(), u = this.user(); if (!u) return; fn(u); this.write(d); }
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const num = n => Number(n).toLocaleString('en-IN', { maximumFractionDigits: 3 });
+const round = n => Math.round(n * 1000) / 1000;
+const isoDay = d => { d = new Date(d); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const today = () => isoDay(new Date());
+const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return isoDay(d); };
+const niceDate = s => new Date(s + 'T00:00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+const byDate = (a, b) => a.date.localeCompare(b.date);
+const addDays = (dateISO, n) => { const d = new Date(dateISO + 'T00:00:00'); d.setDate(d.getDate() + n); return isoDay(d); };
+
+/* ===== i18n (English + Hindi core UI) ===== */
+const I18N = {
+  en: { dashboard: 'Dashboard', stock: 'Stock', health: 'Health', count: 'Count', reports: 'Reports', tasks: 'Tasks', finance: 'Finance', production: 'Production', sales: 'Sales', weather: 'Weather', backup: 'Backup', customers: 'Customers', welcome: 'Welcome', logout: 'Logout' },
+  hi: { dashboard: 'डैशबोर्ड', stock: 'भंडार', health: 'स्वास्थ्य', count: 'गिनती', reports: 'रिपोर्ट', tasks: 'कार्य', finance: 'वित्त', production: 'उत्पादन', sales: 'बिक्री', weather: 'मौसम', backup: 'बैकअप', customers: 'ग्राहक', welcome: 'स्वागत', logout: 'लॉगआउट' }
+};
+const t = (user, key) => (user && I18N[user.lang] && I18N[user.lang][key]) || I18N.en[key] || key;
+
+/* ===== SVG sparkline (no libraries) ===== */
+function sparkline(values, w = 280, h = 48) {
+  const pts = values.filter(v => v > 0);
+  if (pts.length < 2) return '';
+  const max = Math.max(...values), min = Math.min(...values), span = (max - min) || 1;
+  const xy = values.map((v, i) => [(i * w / (values.length - 1)).toFixed(1), (h - 4 - (v - min) / span * (h - 8)).toFixed(1)]);
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="90-day trend"><polyline points="${xy.map(p => p.join(',')).join(' ')}" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round"/><circle cx="${xy[xy.length - 1][0]}" cy="${xy[xy.length - 1][1]}" r="3" fill="var(--green)"/></svg>`;
+}
+
+let toastTimer;
+function toast(msg, bad) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.className = ''), 3500);
+}
+
+function groupsOf(user) {
+  const list = [];
+  FARMS.forEach(f => (user.farms?.[f.id]?.varieties || []).forEach(v => list.push({ id: `${f.id}:${v.toLowerCase()}`, farm: f, name: v })));
+  return list;
+}
+const currentGroup = user => { const g = groupsOf(user); return g.find(x => x.id === user.activeGroup) || g[0]; };
+const groupTabs = (user, a) => `<div class="tabs" role="group" aria-label="Choose animal group">${groupsOf(user).map(g =>
+  `<button type="button" data-group="${esc(g.id)}" aria-pressed="${g.id === a.id}" class="tab">${g.farm.icon} ${esc(g.name)}</button>`).join('')}</div>`;
+const bindGroupTabs = el => $$('[data-group]', el).forEach(b => (b.onclick = () => { Store.update(u => (u.activeGroup = b.dataset.group)); App.render(); }));
+const countOf = (user, gid) => (user.counts[gid] || []).reduce((s, r) => round(s + r.change), 0);
+
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function downloadCSV(name, table) {
+  const cell = v => { let s = String(v); if (typeof v !== 'number' && /^[=+\-@]/.test(s) && s !== '-') s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  download(name, '\ufeff' + table.map(r => r.map(cell).join(',')).join('\n'), 'text/csv');
+}
+
+/* ===== Auth (accounts are local to this device) ===== */
+const RECOVERY_WORDS = ['mango', 'river', 'tiger', 'sunny', 'paddy', 'cloud', 'stone', 'leaf', 'monsoon', 'harvest', 'neem', 'peacock', 'tulip', 'farmer', 'rain', 'field', 'goose', 'otter', 'cedar', 'amber'];
+async function hashPassword(password, salt) {
+  if (!window.crypto?.subtle) throw new Error('Open this site over https or localhost.');
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 100000, hash: 'SHA-256' }, key, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function authView(el, mode) {
+  const reg = mode === 'register';
+  el.innerHTML = `
+  <main class="auth"><div class="auth-card">
+    <section class="auth-side">
+      <span class="pill">SMART LIVESTOCK PLATFORM</span>
+      <h1>Manage livestock better with FarmSphere AI</h1>
+      <p>Track feed stock, record animal counts and keep health records in one place.</p>
+      <ul><li><span>📦</span> Stock and inventory</li><li><span>🩺</span> Animal health care</li><li><span>🔢</span> Animal count records</li></ul>
+    </section>
+    <section class="auth-form">
+      <div class="brand">🌱 FarmSphere AI</div>
+      <h2>${reg ? 'Create your account' : 'Login to account'}</h2>
+      <form novalidate>
+        <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="farmer@example.com"></label>
+        ${reg ? '<label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="30"></label>' : ''}
+        <label>${reg ? 'Create a password' : 'Password'}<input name="password" type="password" required autocomplete="${reg ? 'new-password' : 'current-password'}"></label>
+        ${reg ? `<p class="hint">At least 8 characters. Choose a new one, not your email password.</p>
+        <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" required></label>` : ''}
+        <label class="check"><input type="checkbox" id="showPw"> Show password</label>
+        <p class="error" role="alert"></p>
+        <button class="btn primary wide">${reg ? 'Register' : 'Login'}</button>
+      </form>
+      <p class="hint" style="margin:12px 0 0">Your account and records are stored only on this device. Download a backup regularly.</p>
+      <p class="switch">${reg ? 'Already have an account? <a href="#login">Login</a>' : 'Don\'t have an account? <a href="#register">Register new account</a>'}
+      ${reg ? '' : ' · <a href="#" id="forgot">Forgot password?</a>'}</p>
+    </section>
+  </div></main>`;
+  const form = $('form', el), error = $('.error', el);
+  $('#showPw', el).onchange = e => $$('[name=password],[name=confirm]', el).forEach(i => (i.type = e.target.checked ? 'text' : 'password'));
+  const forgot = $('#forgot', el);
+  if (forgot) forgot.onclick = e => {
+    e.preventDefault();
+    const email = prompt('Account email:'); if (!email) return;
+    const phrase = prompt('Enter your 6-word recovery phrase:'); if (!phrase) return;
+    (async () => {
+      const data = Store.all(), u = has(data.users, email.trim().toLowerCase()) ? data.users[email.trim().toLowerCase()] : null;
+      if (!u || !u.recoveryHash) return (error.textContent = 'No account or recovery phrase found for this email.');
+      if (u.recoveryHash === await hashPassword(phrase.trim().toLowerCase(), u.recoverySalt)) {
+        const np = prompt('New password (at least 8 characters):');
+        if (!np || np.length < 8) return (error.textContent = 'Password needs at least 8 characters.');
+        u.hash = await hashPassword(np, u.salt); Store.write(data); toast('Password reset. Please log in.');
+      } else error.textContent = 'Recovery phrase is incorrect.';
+    })();
+  };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(form)), email = f.email.trim().toLowerCase(), fail = m => (error.textContent = m);
+    fail('');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Enter a valid email address.');
+    if (!f.password) return fail('Enter your password.');
+    const button = $('button.primary', form); button.disabled = true;
+    try {
+      const data = Store.all();
+      if (reg) {
+        const username = f.username.trim();
+        if (username.length < 3) return fail('Username needs at least 3 characters.');
+        if (f.password.length < 8) return fail('Password needs at least 8 characters.');
+        if (f.password !== f.confirm) return fail('Passwords do not match.');
+        if (has(data.users, email)) return fail('An account with this email already exists. Please log in.');
+        const salt = uid() + uid();
+        const pool = [...RECOVERY_WORDS].sort(() => Math.random() - .5);
+        const recovery = pool.slice(0, 6).join(' '), rsalt = uid() + uid();
+        data.users[email] = { email, username, salt, hash: await hashPassword(f.password, salt), recoveryHash: await hashPassword(recovery, rsalt), recoverySalt: rsalt, farms: null, stock: {}, stockLog: {}, counts: {}, care: {}, tasks: [], finance: [], production: [], sales: [], weatherLocation: '', lang: 'en', lastBackup: null, customers: [] };
+        Store.write(data);
+        el.querySelector('.error').innerHTML = `Account created. Your <strong>recovery phrase</strong> (write it down, shown only once):<br><code style="user-select:all">${recovery}</code><br><a href="#login">Go to login</a>`;
+        form.style.display = 'none'; return;
+      } else {
+        const u = has(data.users, email) ? data.users[email] : null;
+        if (!u || u.hash !== await hashPassword(f.password, u.salt)) return fail('Email or password is incorrect.');
+        data.session = email; Store.write(data);
+        location.hash = u.farms ? '#dashboard' : '#farms';
+      }
+    } catch (err) { fail(err.message); } finally { button.disabled = false; }
+  };
+}
+
+/* ===== Farm selection ===== */
+let draft = null;
+function farmsView(el) {
+  const user = Store.user();
+  if (!draft) draft = { step: 1, typed: {}, farms: JSON.parse(JSON.stringify(user.farms || {})) };
+  const chosen = FARMS.filter(f => draft.farms[f.id]);
+
+  if (draft.step === 1) {
+    el.innerHTML = `<section class="panel narrow"><p class="step">Step 1 of 2</p><h1>Choose your farm type</h1><p class="muted">You can select more than one.</p>
+      <div class="farm-grid">${FARMS.map(f => `<button type="button" class="farm" data-farm="${f.id}" aria-pressed="${!!draft.farms[f.id]}"><span class="emoji">${f.icon}</span>${f.name}</button>`).join('')}</div>
+      <p class="error" role="alert"></p><button class="btn primary wide" id="next">Continue</button></section>`;
+    $$('[data-farm]', el).forEach(b => (b.onclick = () => {
+      const id = b.dataset.farm;
+      if (draft.farms[id]) delete draft.farms[id]; else draft.farms[id] = { varieties: [] };
+      b.setAttribute('aria-pressed', !!draft.farms[id]);
+    }));
+    $('#next', el).onclick = () => {
+      if (!Object.keys(draft.farms).length) return ($('.error', el).textContent = 'Select at least one farm type.');
+      draft.step = 2; App.render(); scrollTo(0, 0);
+    };
+    return;
+  }
+
+  el.innerHTML = `<section class="panel narrow"><p class="step">Step 2 of 2</p><h1>Choose your animals and varieties</h1><form>${chosen.map(f => {
+    const sel = draft.farms[f.id].varieties, all = [...f.varieties, ...sel.filter(v => !f.varieties.includes(v))], t = draft.typed[f.id] || ['', ''];
+    return `<fieldset data-farm="${f.id}"><legend>${f.icon} ${f.name}</legend>
+      <div class="variety-grid">${all.map(v => `<label class="check"><input type="checkbox" value="${esc(v)}" ${sel.includes(v) ? 'checked' : ''}> ${esc(v)}</label>`).join('')}</div>
+      <div class="other"><label>${f.id === 'other' ? 'Farm or animal name in English' : 'Other variety (not listed)'}<input class="other-en" maxlength="40" value="${esc(t[0])}"></label>
+      <label>தமிழில் பெயர் (optional)<input class="other-ta" lang="ta" maxlength="40" value="${esc(t[1])}"></label>
+      <button type="button" class="btn add-other">Add</button></div></fieldset>`;
+  }).join('')}<p class="error" role="alert"></p>
+    <div class="row"><button type="button" class="btn" id="back">Back</button><button class="btn primary grow">Submit and continue</button></div></form></section>`;
+
+  const collect = () => $$('fieldset', el).forEach(fs => (draft.farms[fs.dataset.farm].varieties = $$('input[type=checkbox]:checked', fs).map(i => i.value)));
+  const remember = () => $$('fieldset', el).forEach(fs => (draft.typed[fs.dataset.farm] = [$('.other-en', fs).value, $('.other-ta', fs).value]));
+  const addOther = fs => {
+    const en = $('.other-en', fs).value.trim(), ta = $('.other-ta', fs).value.trim(), name = en && ta ? `${en} (${ta})` : en || ta;
+    if (!name) return false;
+    const list = draft.farms[fs.dataset.farm].varieties;
+    if (!list.some(v => v.toLowerCase() === name.toLowerCase())) list.push(name);
+    return true;
+  };
+  $$('.add-other', el).forEach(b => (b.onclick = () => {
+    const fs = b.closest('fieldset'); collect();
+    if (!addOther(fs)) return toast('Type a name first.', true);
+    remember(); draft.typed[fs.dataset.farm] = ['', '']; const y = scrollY; App.render(); scrollTo(0, y);
+  }));
+  $$('.other input', el).forEach(i => (i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('.add-other', i.closest('fieldset')).click(); } }));
+  $('#back', el).onclick = () => { collect(); remember(); draft.step = 1; App.render(); scrollTo(0, 0); };
+  $('form', el).onsubmit = e => {
+    e.preventDefault(); collect(); $$('fieldset', el).forEach(addOther);
+    const empty = chosen.find(f => !draft.farms[f.id].varieties.length);
+    if (empty) return ($('.error', el).textContent = `Select or add at least one variety for ${empty.name}.`);
+    Store.update(u => (u.farms = draft.farms)); draft = null;
+    toast('Farm selection saved.'); location.hash = '#dashboard';
+  };
+}
+
+/* ===== Stock ===== */
+function stockView(el) {
+  const user = Store.user(), g = currentGroup(user), items = user.stock[g.id] || [], log = user.stockLog[g.id] || [];
+  el.innerHTML = `<h1>Stock and inventory</h1>${groupTabs(user, g)}
+    <section class="panel"><h2>Add a food or supply item for ${esc(g.name)}</h2>
+      <form id="addItem" class="grid-form">
+        <label>Product name<input name="name" required maxlength="60" placeholder="e.g. Dry fodder"></label>
+        <label>Company / brand (optional)<input name="brand" maxlength="60"></label>
+        <label>Quantity<input name="qty" type="number" min="0" step="0.001" required></label>
+        <label>Unit<select name="unit">${STOCK_UNITS.map(u => `<option>${u}</option>`).join('')}</select></label>
+        <label>Warn when at or below (optional)<input name="low" type="number" min="0" step="0.001"></label>
+        <button class="btn primary">Add item</button></form></section>
+    <section class="panel"><h2>Available stock</h2>
+      ${items.length ? `<div class="table-wrap"><table><thead><tr><th>Food item</th><th class="num">Available</th><th>Update quantity</th><th></th></tr></thead>
+      <tbody>${items.map(i => `<tr data-id="${i.id}"><td><strong>${esc(i.name)}</strong>${i.brand ? `<br><small>${esc(i.brand)}</small>` : ''}</td>
+        <td class="num">${num(i.qty)} ${esc(i.unit)}${i.low != null && i.qty <= i.low ? '<br><span class="badge warn">Low stock</span>' : ''}</td>
+        <td><div class="adjust"><input type="number" min="0" step="0.001" aria-label="Amount of ${esc(i.name)}" placeholder="Amount">
+          <button class="btn minus" data-act="use">− Used</button><button class="btn plus" data-act="add">+ Add</button></div></td>
+        <td><button class="link danger" data-act="delete">Delete</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No items yet. Add your first item above.</p>'}</section>
+    <section class="panel"><h2>Recent stock changes</h2>
+      ${log.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Item</th><th class="num">Change</th><th class="num">Balance</th></tr></thead>
+      <tbody>${log.slice(-20).reverse().map(l => `<tr><td>${niceDate(l.date)}</td><td>${esc(l.item)}</td><td class="num ${l.change < 0 ? 'down' : 'up'}">${l.change > 0 ? '+' : ''}${num(l.change)} ${esc(l.unit)}</td><td class="num">${num(l.balance)} ${esc(l.unit)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Changes will appear here.</p>'}</section>`;
+  bindGroupTabs(el);
+
+  const addLog = (u, item, change) => {
+    const L = (u.stockLog[g.id] = u.stockLog[g.id] || []);
+    L.push({ id: item.id, date: today(), item: item.brand ? `${item.name} (${item.brand})` : item.name, change, balance: item.qty, unit: item.unit });
+    if (L.length > 300) L.splice(0, L.length - 300); // keep storage small
+  };
+  $('#addItem', el).onsubmit = e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target)), name = f.name.trim(), brand = f.brand.trim(), qty = Number(f.qty);
+    if (!name || f.qty === '' || qty < 0) return toast('Enter a product name and a quantity of 0 or more.', true);
+    if (items.some(i => i.name.toLowerCase() === name.toLowerCase() && (i.brand || '').toLowerCase() === brand.toLowerCase()))
+      return toast('This item is already listed. Use "+ Add" to increase it.', true);
+    Store.update(u => {
+      const item = { id: uid(), name, brand, qty: round(qty), unit: f.unit, low: f.low === '' ? null : round(Number(f.low)) };
+      (u.stock[g.id] = u.stock[g.id] || []).push(item); addLog(u, item, item.qty);
+    });
+    toast(`${name} added.`); App.render();
+  };
+  $$('tr[data-id] [data-act]', el).forEach(b => (b.onclick = () => {
+    const row = b.closest('tr'), id = row.dataset.id, act = b.dataset.act, item = items.find(i => i.id === id);
+    if (act === 'delete') {
+      if (!confirm(`Delete ${item.name} from stock?`)) return;
+      Store.update(u => (u.stock[g.id] = u.stock[g.id].filter(i => i.id !== id)));
+    } else {
+      const amount = round(Number($('input', row).value));
+      if (!(amount > 0)) return toast('Enter an amount greater than 0.', true);
+      if (act === 'use' && amount > item.qty) return toast(`Only ${num(item.qty)} ${item.unit} available.`, true);
+      Store.update(u => { const it = u.stock[g.id].find(i => i.id === id), c = act === 'use' ? -amount : amount; it.qty = round(it.qty + c); addLog(u, it, c); });
+      toast('Stock updated.');
+    }
+    App.render();
+  }));
+}
+
+/* ===== Health care ===== */
+const CARE_TYPES = ['Check-up', 'Vaccination', 'Deworming', 'Illness', 'Injury', 'Vet visit', 'Other'];
+const NOTICE = 'Basic care tips only. They do not replace a veterinarian.';
+const VET_ADVICE = 'Call a veterinarian immediately for breathing difficulty, collapse, heavy bleeding, seizures, bloating, suspected poisoning, or several animals falling sick. Also call if signs last more than a day or get worse.';
+/* Species-standard revaccination intervals (days), used to auto-schedule the next due date */
+const VACCINE_INTERVALS = { dairy: 365, poultry: 180, goat: 365, sheep: 365, pig: 180, rabbit: 180, fish: 0, other: 365 };
+const RULES = [
+  { name: 'Fever', concerns: 'Possible infection (viral, bacterial or parasite-borne) or heat stress.', care: ['Move the animal to a shaded, well-ventilated place.', 'Offer clean drinking water freely.', 'Keep it apart from healthy animals.', 'If you can take its temperature safely, note it with the time.'] },
+  { name: 'Loss of appetite', concerns: 'Digestive upset, spoiled or suddenly changed feed, fever, mouth injury or parasites.', care: ['Check feed and water for mould, spoilage or contamination.', 'Offer fresh, familiar feed; do not force-feed.', 'Look for mouth sores and note dung or dropping changes.'] },
+  { name: 'Difficulty in walking', concerns: 'Injury, hoof or foot infection, joint problem or nutritional deficiency.', care: ['Rest the animal on dry, soft, non-slip ground.', 'Look for wounds, thorns or swelling without forcing the limb.', 'Bring feed and water close to it.'] },
+  { name: 'Diarrhoea', concerns: 'Gut infection, parasites or a sudden feed change. Dehydration is a key risk, especially in young animals.', care: ['Keep clean water available at all times.', 'Isolate the animal and clean the soiled area.', 'Remove suspect feed and keep a sample.'] },
+  { name: 'Cough or breathing signs', concerns: 'Respiratory infection, dust or ammonia irritation, or heat stress.', care: ['Improve ventilation and reduce dust.', 'Separate affected animals.', 'Avoid driving or exerting the animal.'] },
+  { name: 'Swollen belly', urgent: true, concerns: 'Possible bloat, which can become fatal quickly in cattle, buffalo, sheep and goats.', care: ['Call a veterinarian now.', 'Remove feed.', 'Keep the animal standing and calm. Do not pour anything into its mouth.'] },
+  { name: 'Skin problem or wound', concerns: 'Injury, external parasites, fungal or bacterial skin infection, or a contagious blister disease.', care: ['Press a clean cloth firmly on any bleeding.', 'Rinse dirt off gently with clean water.', 'Keep flies away and isolate if blisters or spreading patches appear.'] },
+  { name: 'Unusual behaviour or weakness', concerns: 'Pain, fever, poisoning, nervous system disease or general illness.', care: ['Keep it in a quiet, safe pen and watch closely.', 'Check for access to poisonous plants or chemicals.', 'Handle with care; sudden aggression with drooling can mean rabies, so do not touch its mouth.'] },
+  { name: 'Udder or milk problem', concerns: 'Possible mastitis (udder infection) or udder injury.', care: ['Keep the udder and bedding clean and dry.', 'Milk the affected animal last and wash your hands.', 'Do not mix abnormal milk with good milk.'] },
+  { name: 'Fish stress signs', concerns: 'Low dissolved oxygen, poor water quality, parasites or infection.', care: ['Increase aeration.', 'Pause feeding and test the water.', 'Remove dead fish promptly.'] }
+];
+function dueList(user) {
+  return groupsOf(user).flatMap(g => {
+    const latest = {};
+    [...(user.care[g.id] || [])].sort(byDate).forEach(r => (latest[r.type] = r));
+    return Object.values(latest).filter(r => r.next).map(r => ({ g, r }));
+  }).sort((a, b) => a.r.next.localeCompare(b.r.next));
+}
+const dueBadge = d => d < today() ? '<span class="badge late">Overdue</span>' : d === today() ? '<span class="badge warn">Due today</span>' : '';
+
+function healthView(el) {
+  const user = Store.user(), g = currentGroup(user), records = [...(user.care[g.id] || [])].sort((a, b) => b.date.localeCompare(a.date)), due = dueList(user);
+  el.innerHTML = `<h1>Animal health care</h1>${groupTabs(user, g)}
+    <section class="panel"><h2>Add a health record for ${esc(g.name)}</h2>
+      <form id="care" class="grid-form">
+        <label>Date<input type="date" name="date" value="${today()}" max="${today()}" required></label>
+        <label>Type<select name="type">${CARE_TYPES.map(t => `<option>${t}</option>`).join('')}</select></label>
+        <label>Number of animals<input type="number" name="count" min="1" step="1" value="1" required></label>
+        <label>Problem or reason<input name="problem" maxlength="150" required placeholder="e.g. Fever, yearly vaccine"></label>
+        <label>Care or treatment given (optional)<input name="treatment" maxlength="200" placeholder="As advised by your vet"></label>
+        <label>Veterinarian (optional)<input name="vet" maxlength="60"></label>
+        <label>Next due date (optional)<input type="date" name="next"></label>
+        <button class="btn primary">Save record</button></form>
+      <p class="hint" id="vaxHint" style="margin-top:8px">Tip: choose <strong>Vaccination</strong> and leave the next due date empty — ${esc(g.name)} (${esc(g.farm.name)}) will be auto-scheduled per the standard ${VACCINE_INTERVALS[g.farm.id] || 365}-day revaccination cycle.</p></section>
+    <section class="panel"><h2>Due dates (all animals)</h2>
+      ${due.length ? `<div class="table-wrap"><table><thead><tr><th>Due date</th><th>Animal</th><th>Type</th><th>Reason</th></tr></thead>
+      <tbody>${due.map(({ g, r }) => `<tr><td>${niceDate(r.next)} ${dueBadge(r.next)}</td><td>${esc(g.name)}</td><td>${esc(r.type)}</td><td>${esc(r.problem)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="hint" style="margin-top:10px">A reminder clears when you save a newer record of the same type for that animal.</p>` : '<p class="empty">No upcoming dates.</p>'}</section>
+    <section class="panel"><div class="row between"><h2>Health history of ${esc(g.name)}</h2>${records.length ? '<button class="btn" id="csv">Download CSV</button>' : ''}</div>
+      ${records.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th class="num">Animals</th><th>Details</th><th></th></tr></thead>
+      <tbody>${records.map(r => `<tr><td>${niceDate(r.date)}</td><td>${esc(r.type)}</td><td class="num">${num(r.count)}</td>
+        <td><strong>${esc(r.problem)}</strong>${r.treatment ? `<br><small>Care: ${esc(r.treatment)}</small>` : ''}${r.vet ? `<br><small>Vet: ${esc(r.vet)}</small>` : ''}${r.next ? `<br><small>Next: ${niceDate(r.next)}</small>` : ''}</td>
+        <td><button class="link danger" data-delete="${r.id}">Delete</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No health records yet.</p>'}</section>
+    <section class="panel"><h2>Basic care tips</h2>
+      <label>Choose a problem<select id="tip"><option value="">Select</option>${RULES.map((r, i) => `<option value="${i}">${r.name}</option>`).join('')}</select></label>
+      <div id="tipText" aria-live="polite"></div><p class="notice">${NOTICE} ${VET_ADVICE}</p></section>`;
+  bindGroupTabs(el);
+  $('#care', el).onsubmit = e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target)), count = Number(f.count), problem = f.problem.trim();
+    if (!f.date || f.date > today() || !problem || !Number.isInteger(count) || count < 1) return toast('Enter a valid date, number of animals and reason.', true);
+    if (f.next && f.next <= f.date) return toast('The next due date must be after the record date.', true);
+    let next = f.next;
+    if (f.type === 'Vaccination' && !next) { // auto-schedule from species-standard interval
+      const interval = VACCINE_INTERVALS[g.farm.id] || 365;
+      if (interval > 0) next = addDays(f.date, interval);
+    }
+    Store.update(u => (u.care[g.id] = u.care[g.id] || []).push({ id: uid(), date: f.date, type: f.type, count, problem, treatment: f.treatment.trim(), vet: f.vet.trim(), next }));
+    toast(next && !f.next ? `Health record saved. Next ${f.type.toLowerCase()} auto-scheduled for ${niceDate(next)}.` : 'Health record saved.'); App.render();
+  };
+  $$('[data-delete]', el).forEach(b => (b.onclick = () => {
+    if (!confirm('Delete this health record?')) return;
+    Store.update(u => (u.care[g.id] = u.care[g.id].filter(r => r.id !== b.dataset.delete))); App.render();
+  }));
+  const csv = $('#csv', el);
+  if (csv) csv.onclick = () => downloadCSV('health-records.csv', [['Date', 'Animal', 'Type', 'Number', 'Reason', 'Care given', 'Veterinarian', 'Next due'], ...records.map(r => [r.date, g.name, r.type, r.count, r.problem, r.treatment, r.vet, r.next])]);
+  $('#tip', el).onchange = e => {
+    const r = RULES[e.target.value];
+    $('#tipText', el).innerHTML = r ? `${r.urgent ? '<div class="alert" style="margin-top:12px">Urgent: contact a veterinarian now.</div>' : ''}<h3>Possible concerns</h3><p>${esc(r.concerns)}</p><h3>Safe care</h3><ul>${r.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '';
+  };
+}
+
+/* ===== Animal count ===== */
+const REASONS = { add: ['Purchased', 'Born / hatched', 'Other addition'], remove: ['Died', 'Sold', 'Missing', 'Other reduction'] };
+const goesNegative = list => { let t = 0; return [...list].sort(byDate).some(r => (t += r.change) < 0); };
+
+function countView(el) {
+  const user = Store.user(), g = currentGroup(user), records = user.counts[g.id] || [], total = countOf(user, g.id), unit = g.farm.unit;
+  let running = 0;
+  const rows = [...records].sort(byDate).map(r => ({ ...r, total: (running += r.change) })), days = {};
+  rows.forEach(r => {
+    const d = (days[r.date] = days[r.date] || { in: 0, out: 0, close: 0 });
+    if (r.reason !== 'Initial count') r.change > 0 ? (d.in += r.change) : (d.out -= r.change);
+    d.close = r.total;
+  });
+  el.innerHTML = `<h1>Animal count</h1>${groupTabs(user, g)}
+    <section class="panel total"><span class="emoji">${g.farm.icon}</span><div><p>Current population of ${esc(g.name)}</p><strong>${num(total)}</strong> <span>${unit}</span></div></section>
+    <section class="panel">${records.length ? `<h2>Record a change</h2>
+      <form id="change" class="grid-form">
+        <label>Type<select name="type"><option value="remove">Decrease</option><option value="add">Increase</option></select></label>
+        <label>Reason<select name="reason"></select></label>
+        <label>Number of ${unit}<input name="qty" type="number" min="1" step="1" required></label>
+        <label>Variety / batch (optional)<input name="variety" maxlength="60" placeholder="e.g. adult cows, chicks"></label>
+        <label>Date<input name="date" type="date" value="${today()}" max="${today()}" required></label>
+        <label>Note (optional)<input name="note" maxlength="100"></label>
+        <button class="btn primary">Save record</button></form>` : `<h2>Enter the initial count</h2>
+      <form id="initial" class="grid-form">
+        <label>How many ${unit} do you have?<input name="qty" type="number" min="0" step="1" required></label>
+        <label>Date<input name="date" type="date" value="${today()}" max="${today()}" required></label>
+        <button class="btn primary">Set initial count</button></form>`}</section>
+    ${records.length ? `<section class="panel"><h2>Daily summary</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th class="num">Increase</th><th class="num">Decrease</th><th class="num">End of day total</th></tr></thead>
+      <tbody>${Object.entries(days).reverse().map(([date, d]) => `<tr><td>${niceDate(date)}</td><td class="num up">+${num(d.in)}</td><td class="num down">−${num(d.out)}</td><td class="num">${num(d.close)}</td></tr>`).join('')}</tbody></table></div></section>
+    <section class="panel"><div class="row between"><h2>All records</h2><button class="btn" id="csv">Download CSV</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Activity</th><th class="num">Quantity</th><th class="num">Total</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td>${niceDate(r.date)}</td><td>${esc(r.reason)}${r.note ? `<br><small>${esc(r.note)}</small>` : ''}</td><td class="num ${r.change < 0 ? 'down' : 'up'}">${r.change >= 0 ? '+' : '−'}${num(Math.abs(r.change))}</td><td class="num">${num(r.total)}</td></tr>`).join('')}</tbody></table></div>
+      <button class="link danger" id="undo">Undo last saved entry</button></section>` : ''}`;
+  bindGroupTabs(el);
+  const whole = v => v !== '' && Number.isInteger(Number(v));
+  const save = rec => {
+    if (goesNegative([...records, rec])) return toast('This would make the count go below zero on that date.', true);
+    Store.update(u => (u.counts[g.id] = [...records, rec])); toast('Count updated.'); App.render();
+  };
+  const initial = $('#initial', el);
+  if (initial) initial.onsubmit = e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(initial));
+    if (!whole(f.qty) || f.qty < 0 || !f.date || f.date > today()) return toast('Enter a whole number and a valid date.', true);
+    save({ date: f.date, change: Number(f.qty), reason: 'Initial count', note: '' });
+  };
+  const change = $('#change', el);
+  if (change) {
+    const type = change.elements.type, reason = change.elements.reason;
+    const fill = () => (reason.innerHTML = REASONS[type.value].map(r => `<option>${r}</option>`).join(''));
+    type.onchange = fill; fill();
+    change.onsubmit = e => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(change)), start = records.find(r => r.reason === 'Initial count');
+      if (!whole(f.qty) || f.qty < 1 || !f.date || f.date > today()) return toast('Enter a whole number of 1 or more and a valid date.', true);
+      if (start && f.date < start.date) return toast(`Date cannot be before the initial count (${niceDate(start.date)}).`, true);
+      save({ date: f.date, change: f.type === 'add' ? Number(f.qty) : -Number(f.qty), reason: f.reason, note: f.note.trim(), variety: (f.variety || '').trim() });
+    };
+    $('#undo', el).onclick = () => {
+      const rest = records.slice(0, -1);
+      if (goesNegative(rest)) return toast('Cannot undo: later entries depend on it. Undo those first.', true);
+      if (!confirm('Remove the last saved entry?')) return;
+      Store.update(u => (u.counts[g.id] = rest)); App.render();
+    };
+    $('#csv', el).onclick = () => downloadCSV(`${g.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')}-count.csv`, [['Date', 'Activity', 'Note', 'Variety/batch', 'Change', 'Total'], ...rows.map(r => [r.date, r.reason, r.note, r.variety || '', r.change, r.total])]);
+  }
+}
+
+/* ===== Tasks and reminders ===== */
+function tasksView(el) {
+  const user = Store.user(), tasks = [...user.tasks].sort((a, b) =>
+    Number(a.done) - Number(b.done) || (a.due || '9999-12-31').localeCompare(b.due || '9999-12-31'));
+  el.innerHTML = `<h1>Farm tasks and reminders</h1>
+    <section class="panel"><h2>Add a task</h2><form id="taskForm" class="grid-form">
+      <label>Task<input name="title" maxlength="100" required placeholder="e.g. Clean the water troughs"></label>
+      <label>Category<select name="category"><option>Feeding</option><option>Cleaning</option><option>Animal care</option><option>Supplies</option><option>Other</option></select></label>
+      <label>Due date<input name="due" type="date"></label>
+      <label>Notes (optional)<input name="note" maxlength="160"></label>
+      <button class="btn primary">Add task</button></form></section>
+    <section class="panel"><h2>Task list</h2>${tasks.length ? `<div class="table-wrap"><table><thead><tr><th>Task</th><th>Category</th><th>Due</th><th>Status</th><th></th></tr></thead>
+      <tbody>${tasks.map(t => `<tr><td><strong>${esc(t.title)}</strong>${t.note ? `<br><small>${esc(t.note)}</small>` : ''}</td><td>${esc(t.category)}</td>
+        <td>${t.due ? `${niceDate(t.due)} ${!t.done && t.due < today() ? '<span class="badge late">Overdue</span>' : !t.done && t.due === today() ? '<span class="badge warn">Due today</span>' : ''}` : '—'}</td>
+        <td><span class="status ${t.done ? 'done' : ''}">${t.done ? 'Complete' : 'Open'}</span></td>
+        <td><div class="row" style="margin:0"><button class="link" data-task-toggle="${esc(t.id)}">${t.done ? 'Reopen' : 'Complete'}</button><button class="link danger" data-task-delete="${esc(t.id)}">Delete</button></div></td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No tasks yet. Add a reminder above.</p>'}
+      ${tasks.length ? '<button class="btn" id="taskCsv">Download CSV</button>' : ''}</section>`;
+  $('#taskForm', el).onsubmit = e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget)), title = f.title.trim();
+    if (!title) return toast('Enter a task name.', true);
+    Store.update(u => u.tasks.push({ id: uid(), title, category: f.category, due: f.due, note: f.note.trim(), done: false, created: today() }));
+    toast('Task added.'); App.render();
+  };
+  $$('[data-task-toggle]', el).forEach(b => (b.onclick = () => {
+    Store.update(u => { const task = u.tasks.find(t => t.id === b.dataset.taskToggle); if (task) task.done = !task.done; });
+    App.render();
+  }));
+  $$('[data-task-delete]', el).forEach(b => (b.onclick = () => {
+    if (!confirm('Delete this task?')) return;
+    Store.update(u => { u.tasks = u.tasks.filter(t => t.id !== b.dataset.taskDelete); }); App.render();
+  }));
+  const csv = $('#taskCsv', el);
+  if (csv) csv.onclick = () => downloadCSV('farm-tasks.csv', [['Task', 'Category', 'Due date', 'Status', 'Notes'], ...tasks.map(t => [t.title, t.category, t.due, t.done ? 'Complete' : 'Open', t.note])]);
+}
+
+/* ===== Finance ===== */
+const money = value => `₹${num(value)}`;
+function financeRows(user) {
+  const manual = user.finance.map(r => ({ ...r, source: 'manual' }));
+  const paidSales = user.sales.filter(s => s.status === 'paid').map(s => ({
+    id: `sale-${s.id}`, date: s.date, type: 'income', category: 'Sale', amount: round(s.quantity * s.price),
+    description: `${s.product}${s.customer ? ` — ${s.customer}` : ''}`, source: 'sale'
+  }));
+  return [...manual, ...paidSales].sort((a, b) => b.date.localeCompare(a.date));
+}
+function financeView(el) {
+  const user = Store.user(), rows = financeRows(user), income = sum(rows.filter(r => r.type === 'income').map(r => r.amount));
+  const expenses = sum(rows.filter(r => r.type === 'expense').map(r => r.amount)), net = round(income - expenses);
+  el.innerHTML = `<h1>Income and expenses</h1>
+    <div class="modules">
+      <section class="module"><span class="muted">All-time income (includes paid sales)</span><h2>${money(income)}</h2></section>
+      <section class="module"><span class="muted">All-time expenses</span><h2>${money(expenses)}</h2></section>
+      <section class="module"><span class="muted">Net balance</span><h2 class="${net < 0 ? 'down' : 'up'}">${money(net)}</h2></section>
+    </div>
+    <section class="panel"><h2>Record income or expense</h2><form id="financeForm" class="grid-form">
+      <label>Type<select name="type"><option value="income">Income</option><option value="expense">Expense</option></select></label>
+      <label>Category<input name="category" maxlength="50" required placeholder="e.g. Feed, medicines, milk"></label>
+      <label>Amount (INR)<input name="amount" type="number" min="0.01" step="0.01" required></label>
+      <label>Date<input name="date" type="date" value="${today()}" max="${today()}" required></label>
+      <label>Details (optional)<input name="description" maxlength="140"></label>
+      <button class="btn primary">Save entry</button></form>
+      <p class="hint" style="margin-top:12px">Paid sales are included automatically in income. Pending sales are not counted until marked paid.</p></section>
+    ${(() => { // profitability per animal group
+      const prof = profitByGroup(user, groupsOf(user)).filter(p => p.income || p.cost);
+      if (!prof.length) return '';
+      return `<section class="panel"><h2>Profitability by animal group</h2><p class="muted">Income = paid sales of that group. Costs = named expenses plus an equal share of feed expenses.</p>
+      <div class="table-wrap"><table><thead><tr><th>Animal</th><th class="num">Paid income</th><th class="num">Pending</th><th class="num">Estimated cost</th><th class="num">Net</th></tr></thead><tbody>
+      ${prof.map(p => `<tr><td>${p.g.farm.icon} ${esc(p.g.name)}</td><td class="num">${money(p.income)}</td><td class="num">${money(p.pending)}</td><td class="num">${money(p.cost)}</td><td class="num ${p.net < 0 ? 'down' : 'up'}">${money(p.net)}</td></tr>`).join('')}</tbody></table></div></section>`;
+    })()}
+    <section class="panel"><div class="row between"><h2>Transactions</h2>${rows.length ? '<button class="btn" id="financeCsv">Download CSV</button>' : ''}</div>
+      ${rows.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Details</th><th class="num">Amount</th><th></th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td>${niceDate(r.date)}</td><td class="${r.type === 'income' ? 'up' : 'down'}">${r.type === 'income' ? 'Income' : 'Expense'}</td><td>${esc(r.category)}</td><td>${esc(r.description || '')}${r.source === 'sale' ? '<br><small>From sales</small>' : ''}</td>
+      <td class="num">${money(r.amount)}</td><td>${r.source === 'manual' ? `<button class="link danger" data-finance-delete="${esc(r.id)}">Delete</button>` : ''}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="empty">No transactions recorded yet.</p>'}</section>`;
+  $('#financeForm', el).onsubmit = e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget)), amount = Number(f.amount), category = f.category.trim();
+    if (!category || !Number.isFinite(amount) || amount <= 0 || !f.date || f.date > today()) return toast('Enter a category, positive amount, and valid date.', true);
+    Store.update(u => u.finance.push({ id: uid(), date: f.date, type: f.type, category, amount: round(amount), description: f.description.trim() }));
+    toast('Finance entry saved.'); App.render();
+  };
+  $$('[data-finance-delete]', el).forEach(b => (b.onclick = () => {
+    if (!confirm('Delete this finance entry?')) return;
+    Store.update(u => { u.finance = u.finance.filter(r => r.id !== b.dataset.financeDelete); }); App.render();
+  }));
+  const csv = $('#financeCsv', el);
+  if (csv) csv.onclick = () => downloadCSV('farm-finances.csv', [['Date', 'Type', 'Category', 'Details', 'Amount INR'], ...rows.map(r => [r.date, r.type, r.category, r.description, r.amount])]);
+}
+
+/* ===== Profitability per animal group ===== */
+function profitByGroup(user, groups) {
+  return groups.map(g => {
+    const gid = g.id;
+    const income = sum(user.sales.filter(s => s.groupId === gid && s.status === 'paid').map(s => round(s.quantity * s.price)));
+    const pending = sum(user.sales.filter(s => s.groupId === gid && s.status !== 'paid').map(s => round(s.quantity * s.price)));
+    const feedCost = sum(user.finance.filter(fr => fr.type === 'expense' && (fr.category || '').toLowerCase().includes('feed')).map(fr => fr.amount)) / Math.max(1, groups.length);
+    const namedCost = sum(user.finance.filter(fr => fr.type === 'expense' && (fr.description || '').toLowerCase().includes(g.name.toLowerCase())).map(fr => fr.amount));
+    const cost = round(feedCost + namedCost);
+    return { g, income, pending, cost, net: round(income - cost) };
+  });
+}
+
+/* ===== Production ===== */
+const PRODUCTION_TYPES = ['Milk', 'Eggs', 'Honey', 'Meat', 'Fish', 'Wool', 'Other'];
+function dailyTotals(records, product, days = 90) {
+  const from = daysAgo(days), map = {};
+  records.filter(r => r.product === product && r.date >= from).forEach(r => (map[r.date] = round((map[r.date] || 0) + r.quantity)));
+  return Object.keys(map).sort().map(d => map[d]);
+}
+const PRODUCTION_UNITS = ['litre', 'kg', 'dozen', 'piece', 'tray', 'bundle'];
+function productionView(el) {
+  const user = Store.user(), g = currentGroup(user), records = [...user.production.filter(r => r.groupId === g.id)].sort((a, b) => b.date.localeCompare(a.date));
+  const month = today().slice(0, 7), totals = {};
+  records.filter(r => r.date.slice(0, 7) === month).forEach(r => {
+    const key = `${r.product} (${r.unit})`; totals[key] = round((totals[key] || 0) + r.quantity);
+  });
+  el.innerHTML = `<h1>Production records</h1>${groupTabs(user, g)}
+    <section class="panel"><h2>Log production for ${esc(g.name)}</h2><form id="productionForm" class="grid-form">
+      <label>Product<select name="product">${PRODUCTION_TYPES.map(v => `<option>${v}</option>`).join('')}</select></label>
+      <label>Quantity<input name="quantity" type="number" min="0.001" step="0.001" required></label>
+      <label>Unit<select name="unit">${PRODUCTION_UNITS.map(v => `<option>${v}</option>`).join('')}</select></label>
+      <label>Date<input name="date" type="date" value="${today()}" max="${today()}" required></label>
+      <label>Notes (optional)<input name="note" maxlength="140"></label>
+      <button class="btn primary">Save production</button></form></section>
+    <section class="panel"><h2>This month (${monthName(month)})</h2>${Object.keys(totals).length ? `<div class="modules">${Object.entries(totals).map(([name, value]) => `<div class="module"><span class="muted">${esc(name)}</span><h2>${num(value)}</h2></div>`).join('')}</div>` : '<p class="empty">No production logged this month.</p>'}</section>
+    ${(() => {
+      const products = [...new Set(records.map(r => r.product))];
+      if (!products.length) return '';
+      return `<section class="panel"><h2>90-day trend</h2><p class="muted">A falling line is the earliest visible sign of disease, heat stress or poor feed.</p>
+      ${products.map(p => { const v = dailyTotals(records, p); return v.length >= 2 ? `<h3 style="margin:14px 0 4px">${esc(p)}</h3>${sparkline(v)}` : ''; }).join('')}</section>`;
+    })()}
+    <section class="panel"><div class="row between"><h2>Production history</h2>${records.length ? '<button class="btn" id="productionCsv">Download CSV</button>' : ''}</div>
+      ${records.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th class="num">Quantity</th><th>Notes</th><th></th></tr></thead><tbody>
+      ${records.map(r => `<tr><td>${niceDate(r.date)}</td><td>${esc(r.product)}</td><td class="num">${num(r.quantity)} ${esc(r.unit)}</td><td>${esc(r.note || '')}</td><td><button class="link danger" data-production-delete="${esc(r.id)}">Delete</button></td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="empty">No production records yet.</p>'}</section>`;
+  bindGroupTabs(el);
+  $('#productionForm', el).onsubmit = e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget)), quantity = Number(f.quantity);
+    if (!Number.isFinite(quantity) || quantity <= 0 || !f.date || f.date > today()) return toast('Enter a positive quantity and valid date.', true);
+    Store.update(u => u.production.push({ id: uid(), groupId: g.id, groupName: g.name, date: f.date, product: f.product, quantity: round(quantity), unit: f.unit, note: f.note.trim() }));
+    toast('Production record saved.'); App.render();
+  };
+  $$('[data-production-delete]', el).forEach(b => (b.onclick = () => {
+    if (!confirm('Delete this production record?')) return;
+    Store.update(u => { u.production = u.production.filter(r => r.id !== b.dataset.productionDelete); }); App.render();
+  }));
+  const csv = $('#productionCsv', el);
+  if (csv) csv.onclick = () => downloadCSV('production-records.csv', [['Date', 'Animal group', 'Product', 'Quantity', 'Unit', 'Notes'], ...records.map(r => [r.date, g.name, r.product, r.quantity, r.unit, r.note])]);
+}
+
+/* ===== Sales ===== */
+function salesView(el) {
+  const user = Store.user(), g = currentGroup(user), records = [...user.sales.filter(r => r.groupId === g.id)].sort((a, b) => b.date.localeCompare(a.date));
+  const paid = sum(records.filter(r => r.status === 'paid').map(r => round(r.quantity * r.price)));
+  const pending = sum(records.filter(r => r.status !== 'paid').map(r => round(r.quantity * r.price)));
+  el.innerHTML = `<h1>Sales and customers</h1>${groupTabs(user, g)}
+    <div class="modules">
+      <section class="module"><span class="muted">Paid sales</span><h2>${money(paid)}</h2></section>
+      <section class="module"><span class="muted">Pending payment</span><h2>${money(pending)}</h2></section>
+    </div>
+    <section class="panel"><h2>Record a sale for ${esc(g.name)}</h2><form id="saleForm" class="grid-form">
+      <label>Product<input name="product" maxlength="60" required placeholder="e.g. Fresh milk"></label>
+      <label>Customer (optional)<input name="customer" maxlength="60"></label>
+      <label>Quantity<input name="quantity" type="number" min="0.001" step="0.001" required></label>
+      <label>Unit<input name="unit" maxlength="20" required placeholder="litre, kg, dozen"></label>
+      <label>Price per unit (INR)<input name="price" type="number" min="0.01" step="0.01" required></label>
+      <label>Date<input name="date" type="date" value="${today()}" max="${today()}" required></label>
+      <label>Payment<select name="status"><option value="paid">Paid</option><option value="pending">Pending</option></select></label>
+      <label class="check"><input type="checkbox" name="deduct" value="1" checked> Also record this in Animal count (as "Sold") and deduct feed stock if matched</label>
+      <button class="btn primary">Save sale</button></form></section>
+    <section class="panel"><div class="row between"><h2>Sales history</h2>${records.length ? '<button class="btn" id="salesCsv">Download CSV</button>' : ''}</div>
+      ${records.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Customer</th><th class="num">Quantity</th><th class="num">Total</th><th>Payment</th><th></th></tr></thead><tbody>
+      <!-- sales rows -->
+      ${records.map(r => `<tr><td>${niceDate(r.date)}</td><td>${esc(r.product)}</td><td>${esc(r.customer || '—')}</td><td class="num">${num(r.quantity)} ${esc(r.unit)}</td><td class="num">${money(round(r.quantity * r.price))}</td>
+      <td><span class="status ${r.status === 'paid' ? 'done' : ''}">${r.status === 'paid' ? 'Paid' : 'Pending'}</span></td><td>${r.status !== 'paid' ? `<button class="link" data-sale-paid="${esc(r.id)}">Mark paid</button>` : ''}<button class="link danger" data-sale-delete="${esc(r.id)}">Delete</button></td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="empty">No sales recorded yet.</p>'}</section>`;
+  bindGroupTabs(el);
+  $('#saleForm', el).onsubmit = e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget)), product = f.product.trim(), customer = f.customer.trim();
+    const quantity = Number(f.quantity), price = Number(f.price), unit = f.unit.trim();
+    if (!product || !unit || !Number.isFinite(quantity) || quantity <= 0 || !Number.isFinite(price) || price <= 0 || !f.date || f.date > today())
+      return toast('Enter a product, unit, positive quantity and price, and valid date.', true);
+    const deduct = !!f.deduct;
+    Store.update(u => {
+      u.sales.push({ id: uid(), groupId: g.id, groupName: g.name, date: f.date, product, customer, quantity: round(quantity), unit, price: round(price), status: f.status });
+      if (customer) { // customer ledger
+        const c = (u.customers = u.customers || []).find(x => x.name.toLowerCase() === customer.toLowerCase());
+        if (c) { c.total = round(c.total + quantity * price); if (f.status !== 'paid') c.pending = round(c.pending + quantity * price); }
+        else u.customers.push({ name: customer, total: round(quantity * price), pending: f.status !== 'paid' ? round(quantity * price) : 0 });
+      }
+      if (deduct) { // link sale back to animal count (and matching stock item by unit)
+        const C = (u.counts[g.id] = u.counts[g.id] || []);
+        C.push({ date: f.date, change: -round(quantity), reason: 'Sold', note: `Sale: ${product}${customer ? ' — ' + customer : ''}`, variety: '' });
+        const item = (u.stock[g.id] || []).find(i => i.unit === unit);
+        if (item) { const S = (u.stockLog[g.id] = u.stockLog[g.id] || []); item.qty = round(item.qty - quantity); S.push({ id: item.id, date: f.date, item: item.brand ? `${item.name} (${item.brand})` : item.name, change: -round(quantity), balance: item.qty, unit: item.unit }); }
+      }
+    });
+    toast(deduct ? 'Sale saved. Animal count and stock updated.' : 'Sale saved.'); App.render();
+  };
+  $$('[data-sale-paid]', el).forEach(b => (b.onclick = () => {
+    Store.update(u => { const sale = u.sales.find(r => r.id === b.dataset.salePaid); if (sale) sale.status = 'paid'; }); App.render();
+  }));
+  $$('[data-sale-delete]', el).forEach(b => (b.onclick = () => {
+    if (!confirm('Delete this sale?')) return;
+    Store.update(u => { u.sales = u.sales.filter(r => r.id !== b.dataset.saleDelete); }); App.render();
+  }));
+  const csv = $('#salesCsv', el);
+  if (csv) csv.onclick = () => downloadCSV('sales-records.csv', [['Date', 'Animal group', 'Product', 'Customer', 'Quantity', 'Unit', 'Unit price INR', 'Total INR', 'Payment'], ...records.map(r => [r.date, g.name, r.product, r.customer, r.quantity, r.unit, r.price, round(r.quantity * r.price), r.status])]);
+}
+
+/* ===== Customer ledger (who owes what) ===== */
+function customersView(el) {
+  const user = Store.user(), list = (user.customers = user.customers || []).slice().sort((a, b) => b.pending - a.pending || b.total - a.total);
+  const outstanding = sum(list.filter(c => c.pending > 0).map(c => c.pending));
+  el.innerHTML = `<h1>Customer ledger</h1>
+    <div class="modules"><section class="module"><span class="muted">Total outstanding across customers</span><h2>${money(outstanding)}</h2></section>
+    <section class="module"><span class="muted">Customers with sales</span><h2>${num(list.length)}</h2></section></div>
+    <section class="panel"><h2>Who owes what</h2>${list.length ? `<div class="table-wrap"><table><thead><tr><th>Customer</th><th class="num">Lifetime sales</th><th class="num">Pending payment</th></tr></thead><tbody>
+      ${list.map(c => `<tr><td><strong>${esc(c.name)}</strong></td><td class="num">${money(c.total)}</td><td class="num ${c.pending > 0 ? 'down' : 'up'}">${money(c.pending)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="hint" style="margin-top:10px">Pending amounts come from sales saved with a customer name. Mark a sale "Paid" on the Sales page to clear it.</p>` : '<p class="empty">No customers yet. Save a sale with a customer name on the Sales page.</p>'}</section>`;
+}
+
+/* ===== Live weather ===== */
+let weatherResult = null;
+function weatherAlerts(forecast) { // heat stress (THI) and heavy-rain warnings from data already fetched
+  const out = [];
+  const c = forecast.current;
+  if (c) {
+    const thi = (1.8 * c.temperature_2m + 32) - 0.55 * (1 - c.relative_humidity_2m / 100) * (1.8 * c.temperature_2m - 26);
+    if (c.temperature_2m >= 35) out.push('Extreme heat today. Give animals shade and extra clean water; avoid moving them at midday.');
+    else if (thi >= 78) out.push(`Heat stress risk today (THI ${Math.round(thi)}). Poultry and high-yield cows are most affected — ensure ventilation and cool water.`);
+    if (c.wind_speed_10m >= 40) out.push('Strong winds today. Secure sheds, tarpaulins and feed stores.');
+  }
+  const daily = forecast.daily;
+  if (daily) daily.precipitation_sum.slice(0, 3).forEach((p, i) => {
+    if (p >= 50) out.push(`Heavy rain expected ${i === 0 ? 'today' : i === 1 ? 'tomorrow' : 'in ' + i + ' days'} (~${num(p)} mm). Protect feed stores, drain low pens and plan harvest/milking early.`);
+  });
+  return out;
+}
+const weatherCodes = {
+  0: ['Clear sky', '☀️'], 1: ['Mainly clear', '🌤️'], 2: ['Partly cloudy', '⛅'], 3: ['Overcast', '☁️'],
+  45: ['Fog', '🌫️'], 48: ['Rime fog', '🌫️'], 51: ['Light drizzle', '🌦️'], 53: ['Drizzle', '🌦️'], 55: ['Heavy drizzle', '🌧️'],
+  56: ['Freezing drizzle', '🌧️'], 57: ['Heavy freezing drizzle', '🌧️'], 61: ['Light rain', '🌧️'], 63: ['Rain', '🌧️'], 65: ['Heavy rain', '🌧️'],
+  66: ['Freezing rain', '🌧️'], 67: ['Heavy freezing rain', '🌧️'], 71: ['Light snow', '🌨️'], 73: ['Snow', '🌨️'], 75: ['Heavy snow', '❄️'],
+  77: ['Snow grains', '🌨️'], 80: ['Rain showers', '🌦️'], 81: ['Rain showers', '🌧️'], 82: ['Heavy showers', '⛈️'],
+  85: ['Snow showers', '🌨️'], 86: ['Heavy snow showers', '❄️'], 95: ['Thunderstorm', '⛈️'], 96: ['Thunderstorm with hail', '⛈️'], 99: ['Severe thunderstorm with hail', '⛈️']
+};
+const weatherInfo = code => weatherCodes[code] || ['Weather conditions', '🌡️'];
+function weatherView(el) {
+  const user = Store.user(), result = weatherResult && weatherResult.city === user.weatherLocation ? weatherResult : null;
+  el.innerHTML = `<h1>Farm weather</h1>
+    <section class="panel"><h2>Get a local forecast</h2><p class="muted">Enter a city to view current conditions and a 5-day forecast. The city you enter is sent to Open-Meteo's public geocoding and weather services; your precise device location is never collected.</p>
+      <form id="weatherForm" class="grid-form"><label>City<input name="city" maxlength="80" required value="${esc(user.weatherLocation)}" placeholder="e.g. Coimbatore"></label>
+      <button class="btn primary">Get forecast</button></form><p class="error" id="weatherError" role="alert"></p></section>
+    ${result ? (() => {
+      const current = result.forecast.current, info = weatherInfo(current.weather_code), daily = result.forecast.daily;
+      return `<section class="panel"><h2>${info[1]} Weather in ${esc(result.label)}</h2><p class="muted">Updated ${esc(current.time.replace('T', ' '))}</p>
+        <div class="weather-current">
+          <div class="weather-stat"><span class="muted">Conditions</span><strong>${info[0]}</strong></div>
+          <div class="weather-stat"><span class="muted">Temperature</span><strong>${num(current.temperature_2m)} °C</strong></div>
+          <div class="weather-stat"><span class="muted">Feels like</span><strong>${num(current.apparent_temperature)} °C</strong></div>
+          <div class="weather-stat"><span class="muted">Humidity</span><strong>${num(current.relative_humidity_2m)}%</strong></div>
+          <div class="weather-stat"><span class="muted">Rainfall</span><strong>${num(current.precipitation)} mm</strong></div>
+          <div class="weather-stat"><span class="muted">Wind</span><strong>${num(current.wind_speed_10m)} km/h</strong></div>
+        </div><h2 style="margin-top:20px">5-day forecast</h2><div class="forecast-grid">${daily.time.map((date, i) => {
+          const forecast = weatherInfo(daily.weather_code[i]);
+          return `<div class="forecast-day"><strong>${niceDate(date)}</strong><span>${forecast[1]} ${forecast[0]}</span><p>${num(daily.temperature_2m_min[i])}° – ${num(daily.temperature_2m_max[i])}°C</p><small>Rain ${num(daily.precipitation_sum[i])} mm</small></div>`;
+        }).join('')}</div>${(() => { const alerts = weatherAlerts(result.forecast); return alerts.length ? `<div class="alert soft" style="margin-top:14px"><strong>Farm weather alerts</strong><ul>${alerts.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''; })()}
+      <p class="notice">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Forecasts are informational and may not reflect conditions at your farm.</p></section>`;
+    })() : '<section class="panel"><p class="empty">Enter a city to load current conditions and a forecast.</p></section>'}`;
+  $('#weatherForm', el).onsubmit = async e => {
+    e.preventDefault();
+    const form = e.currentTarget, city = new FormData(form).get('city').trim(), button = $('button', form), error = $('#weatherError', el);
+    if (!city) return (error.textContent = 'Enter a city name.');
+    button.disabled = true; error.textContent = '';
+    try {
+      const geoResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${new URLSearchParams({ name: city, count: '1', language: 'en', format: 'json' })}`);
+      if (!geoResponse.ok) throw new Error('City lookup failed. Check your internet connection and try again.');
+      const geoData = await geoResponse.json(), place = geoData.results && geoData.results[0];
+      if (!place) throw new Error('No matching city found. Try a nearby city or a more specific name.');
+      const params = new URLSearchParams({
+        latitude: String(place.latitude), longitude: String(place.longitude), current: 'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m',
+        daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum', forecast_days: '5',
+        timezone: 'auto', temperature_unit: 'celsius', wind_speed_unit: 'kmh', precipitation_unit: 'mm'
+      });
+      const forecastResponse = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+      if (!forecastResponse.ok) throw new Error('Weather service is unavailable. Please try again later.');
+      const forecast = await forecastResponse.json();
+      if (!forecast.current || !forecast.daily) throw new Error('The weather service returned incomplete forecast data.');
+      const label = [place.name, place.admin1, place.country].filter(Boolean).join(', ');
+      weatherResult = { city, label, forecast };
+      Store.update(u => { u.weatherLocation = city; });
+      App.render();
+    } catch (err) {
+      error.textContent = err.message || 'Could not load the forecast.';
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+
+/* ===== Reports ===== */
+const REPORTS = [['daily', 'Daily deaths'], ['monthly', 'Monthly deaths'], ['animals', 'Total animals'], ['food', 'Food stock']];
+let RF = null;
+const monthName = m => new Date(m + '-01T00:00:00').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+const sum = l => l.reduce((s, n) => round(s + n), 0);
+
+function reportGroups(user) {
+  const list = groupsOf(user);
+  new Set([...Object.keys(user.counts), ...Object.keys(user.stock), ...Object.keys(user.stockLog)]).forEach(id => {
+    const farm = FARMS.find(f => id.startsWith(f.id + ':'));
+    if (farm && (user.counts[id]?.length || user.stock[id]?.length || user.stockLog[id]?.length) && !list.some(g => g.id === id))
+      list.push({ id, farm, name: `${id.slice(farm.id.length + 1)} (removed)` });
+  });
+  return list;
+}
+function build(type, user, groups, from, to) {
+  if (type === 'daily' || type === 'monthly') {
+    const len = type === 'daily' ? 10 : 7, daily = len === 10, map = {};
+    groups.forEach(g => (user.counts[g.id] || []).filter(r => r.reason === 'Died' && r.date >= from && r.date <= to).forEach(r => {
+      const p = r.date.slice(0, len), x = (map[p + '|' + g.name] = map[p + '|' + g.name] || { p, g: g.name, d: 0, notes: [], days: new Set() });
+      x.d -= r.change; x.days.add(r.date); if (r.note) x.notes.push(r.note);
+    }));
+    const list = Object.values(map).sort((a, b) => b.p.localeCompare(a.p) || a.g.localeCompare(b.g));
+    return { head: daily ? ['Date', 'Animal', 'Notes', 'Deaths'] : ['Month', 'Animal', 'Days with deaths', 'Deaths'], text: daily ? 3 : 2,
+      rows: list.map(x => [daily ? niceDate(x.p) : monthName(x.p), x.g, daily ? x.notes.join('; ') : x.days.size, x.d]), foot: ['Total', '', '', sum(list.map(x => x.d))] };
+  }
+  if (type === 'animals') {
+    const rows = groups.filter(g => user.counts[g.id]?.length || !g.name.endsWith('(removed)')).map(g => {
+      const all = user.counts[g.id] || [], during = all.filter(r => r.date >= from && r.date <= to);
+      const tot = rs => sum(during.filter(r => rs.includes(r.reason)).map(r => Math.abs(r.change)));
+      return [g.name, g.farm.name, sum(all.filter(r => r.date < from).map(r => r.change)), tot(['Initial count']), tot(REASONS.add), tot(['Died']), tot(['Sold']), tot(['Missing', 'Other reduction']), sum(all.filter(r => r.date <= to).map(r => r.change))];
+    });
+    return { head: ['Animal', 'Farm', 'Opening', 'Initial entry', 'Added', 'Died', 'Sold', 'Missing / other', 'Closing total'], text: 2, rows, foot: ['All animals', '', ...[2, 3, 4, 5, 6, 7, 8].map(i => sum(rows.map(r => r[i])))] };
+  }
+  const rows = groups.flatMap(g => {
+    const log = user.stockLog[g.id] || [], label = i => (i.brand ? `${i.name} (${i.brand})` : i.name);
+    return (user.stock[g.id] || []).map(i => {
+      const mine = log.filter(l => (l.id ? l.id === i.id : l.item === label(i) && l.unit === i.unit)), during = mine.filter(l => l.date >= from && l.date <= to);
+      const close = round(i.qty - sum(mine.filter(l => l.date > to).map(l => l.change)));
+      return [g.name, i.name, i.brand || '-', i.unit, sum(during.filter(l => l.change > 0).map(l => l.change)), sum(during.filter(l => l.change < 0).map(l => -l.change)), close, i.low != null && close <= i.low ? 'Low stock' : 'OK'];
+    });
+  });
+  return { head: ['Animal', 'Food item', 'Brand', 'Unit', 'Added', 'Used', 'Closing stock', 'Status'], text: 4, rows, foot: null };
+}
+function reportsView(el) {
+  const user = Store.user(), groups = reportGroups(user);
+  RF = RF || { type: 'daily', from: today().slice(0, 8) + '01', to: today(), group: '' };
+  const f = RF; if (f.group && !groups.some(g => g.id === f.group)) f.group = '';
+  const chosen = f.group ? groups.filter(g => g.id === f.group) : groups, r = build(f.type, user, chosen, f.from, f.to);
+  const cell = (v, i, tag = 'td') => `<${tag}${i >= r.text && typeof v !== 'string' ? ' class="num"' : ''}>${typeof v === 'number' ? num(v) : esc(v)}</${tag}>`;
+  el.innerHTML = `<h1>Reports</h1>
+    <div class="tabs no-print" role="group" aria-label="Choose report">${REPORTS.map(([id, n]) => `<button type="button" class="tab" data-report="${id}" aria-pressed="${id === f.type}">${n}</button>`).join('')}</div>
+    <section class="panel no-print"><form class="grid-form" id="filter">
+      <label>From<input type="date" name="from" value="${f.from}" max="${today()}" required></label>
+      <label>To<input type="date" name="to" value="${f.to}" max="${today()}" required></label>
+      <label>Animal<select name="group"><option value="">All animals</option>${groups.map(g => `<option value="${esc(g.id)}" ${g.id === f.group ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label></form>
+      <div class="row">${[['today', 'Today'], ['month', 'This month'], ['year', 'This year'], ['all', 'All time']].map(([k, n]) => `<button type="button" class="btn" data-range="${k}">${n}</button>`).join('')}</div></section>
+    <section class="panel"><div class="row between"><div><h2>${REPORTS.find(x => x[0] === f.type)[1]} report</h2>
+      <p class="muted" style="margin:0">${niceDate(f.from)} to ${niceDate(f.to)}. ${f.group ? esc(chosen[0].name) : 'All animals'}. ${esc(user.username)}</p></div>
+      <div class="row no-print" style="margin:0"><button type="button" class="btn" id="csv">Download CSV</button><button type="button" class="btn primary" id="print">Print / Save PDF</button></div></div>
+      ${r.rows.length ? `<div class="table-wrap"><table class="report-table"><thead><tr>${r.head.map((v, i) => `<th${i >= r.text && !(f.type === 'food' && i === 7) ? ' class="num"' : ''}>${v}</th>`).join('')}</tr></thead>
+      <tbody>${r.rows.map(row => `<tr>${row.map((v, i) => cell(v, i)).join('')}</tr>`).join('')}</tbody>
+      ${r.foot ? `<tfoot><tr>${r.foot.map((v, i) => cell(v, i, 'th')).join('')}</tr></tfoot>` : ''}</table></div>` : `<p class="empty">${f.type === 'food' ? 'No food items recorded yet. Add them on the Stock page.' : f.type === 'animals' ? 'No animals recorded yet.' : 'No deaths recorded for this period.'}</p>`}</section>`;
+  $$('[data-report]', el).forEach(b => (b.onclick = () => { f.type = b.dataset.report; App.render(); }));
+  $$('[data-range]', el).forEach(b => (b.onclick = () => {
+    const t = today(), first = groups.flatMap(g => [...(user.counts[g.id] || []), ...(user.stockLog[g.id] || [])].map(x => x.date)).sort()[0];
+    f.to = t; f.from = { today: t, month: t.slice(0, 8) + '01', year: t.slice(0, 5) + '01-01', all: first || t }[b.dataset.range]; App.render();
+  }));
+  $('#filter', el).onchange = e => {
+    const { from, to, group } = Object.fromEntries(new FormData(e.currentTarget));
+    if (!from || !to || from > to || to > today()) return toast('Choose a "From" date on or before the "To" date, not in the future.', true);
+    Object.assign(f, { from, to, group }); App.render();
+  };
+  $('#print', el).onclick = () => print();
+  $('#csv', el).onclick = () => {
+    if (!r.rows.length) return toast('There is nothing to download for this period.', true);
+    downloadCSV(`${f.type}-report-${f.from}-to-${f.to}.csv`, [r.head, ...r.rows, ...(r.foot ? [r.foot] : [])]);
+  };
+}
+
+/* ===== Backup and restore ===== */
+function backupView(el) {
+  const user = Store.user(), ok = o => o && typeof o === 'object';
+  el.innerHTML = `<h1>Backup and restore</h1>
+    <section class="panel"><h2>Download a backup</h2><p class="muted">Your records live only in this browser. Clearing browser data or changing phones erases them. Save a backup file often and keep it somewhere safe.</p>
+      <button class="btn primary" id="exp">Download backup (JSON)</button></section>
+    <section class="panel"><h2>Restore from a backup</h2><p class="muted">This replaces the records of the current account with the backup file.</p>
+      <label>Backup file<input type="file" id="imp" accept=".json,application/json"></label></section>`;
+  $('#exp', el).onclick = () => {
+    const { farms, stock, stockLog, counts, care, tasks, finance, production, sales, weatherLocation } = user;
+    download(`farmsphere-backup-${today()}.json`, JSON.stringify({ app: 'farmsphere', version: 2, saved: today(), data: { farms, stock, stockLog, counts, care, tasks, finance, production, sales, weatherLocation } }), 'application/json');
+    toast('Backup downloaded.'); Store.update(u => (u.lastBackup = today()));
+  };
+  $('#imp', el).onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const j = JSON.parse(await file.text()), d = j && j.app === 'farmsphere' && j.data;
+      if (!d || !ok(d.counts) || !ok(d.stock) || !ok(d.care) || (d.farms && !ok(d.farms)) || (d.stockLog && !ok(d.stockLog)) ||
+        !Array.isArray(d.tasks || []) || !Array.isArray(d.finance || []) || !Array.isArray(d.production || []) || !Array.isArray(d.sales || []) ||
+        (d.weatherLocation != null && typeof d.weatherLocation !== 'string')) throw new Error('bad');
+      if (!confirm('Replace all current records with this backup?')) { e.target.value = ''; return; }
+      Store.update(u => {
+        u.farms = d.farms || null; u.stock = d.stock; u.stockLog = d.stockLog || {}; u.counts = d.counts; u.care = d.care;
+        u.tasks = d.tasks || []; u.finance = d.finance || []; u.production = d.production || []; u.sales = d.sales || [];
+        u.weatherLocation = d.weatherLocation || ''; u.activeGroup = null;
+      });
+      toast('Backup restored.'); location.hash = '#dashboard'; App.render();
+    } catch (err) { toast('That file is not a valid FarmSphere backup.', true); e.target.value = ''; }
+  };
+}
+
+/* ===== Dashboard and smart insights (rule-based) ===== */
+function insights(user) {
+  const out = [], w1 = daysAgo(7), w0 = daysAgo(37), f14 = daysAgo(14), t14 = daysAgo(14), t28 = daysAgo(28);
+  groupsOf(user).forEach(g => {
+    const deaths = (user.counts[g.id] || []).filter(r => r.reason === 'Died');
+    const recent = sum(deaths.filter(r => r.date > w1).map(r => -r.change)), before = sum(deaths.filter(r => r.date > w0 && r.date <= w1).map(r => -r.change)), weekly = before * 7 / 30;
+    if (recent >= 3 && recent >= 2 * weekly) out.push(`${num(recent)} ${g.name} died in the last 7 days${weekly ? `, about ${num(round(recent / weekly))}× your usual weekly rate` : ''}. Check feed, water and housing, and consider calling a veterinarian.`);
+    (user.stock[g.id] || []).forEach(i => {
+      const used = sum((user.stockLog[g.id] || []).filter(l => l.id === i.id && l.change < 0 && l.date > f14).map(l => -l.change)) / 14;
+      if (used > 0 && i.qty / used <= 7) out.push(`${i.name} for ${g.name} may run out in about ${Math.max(1, Math.ceil(i.qty / used))} day(s) at your recent usage.`);
+    });
+    const mine = user.production.filter(r => r.groupId === g.id);
+    [...new Set(mine.map(r => r.product))].forEach(p => {
+      const cur = sum(mine.filter(r => r.product === p && r.date > t14).map(r => r.quantity)) / 14;
+      const prev = sum(mine.filter(r => r.product === p && r.date > t28 && r.date <= t14).map(r => r.quantity)) / 14;
+      if (prev >= 1 && cur < prev * 0.82) out.push(`${p} output for ${g.name} is down about ${num(round((1 - cur / prev) * 100))}% vs the previous two weeks. Check feed quality, water and signs of illness.`);
+    });
+  });
+  if (user.lastBackup && user.lastBackup < daysAgo(30)) out.push(`You have not saved a backup in ${Math.round((new Date() - new Date(user.lastBackup)) / 864e5)} days. Your records exist only on this device — download one from Backup.`);
+  else if (!user.lastBackup && Object.values(user.counts).some(a => a?.length)) out.push('Your records exist only on this device. Download a backup from the Backup page.');
+  return out;
+}
+function dashboardView(el) {
+  const user = Store.user(), groups = groupsOf(user), tips = insights(user);
+  const taskDue = user.tasks.filter(t => !t.done && t.due && t.due <= today()).length;
+  const low = groups.flatMap(g => (user.stock[g.id] || []).filter(i => i.low != null && i.qty <= i.low).map(i => ({ g, i })));
+  el.innerHTML = `<h1>Welcome, ${esc(user.username)}</h1>
+    <div class="modules">
+      <a href="#stock" class="module"><span class="emoji">📦</span><h2>Stock and inventory</h2><p>Items recorded: ${num(groups.reduce((n, g) => n + (user.stock[g.id] || []).length, 0))}</p></a>
+      <a href="#health" class="module"><span class="emoji">🩺</span><h2>Health care</h2><p>Dues today or overdue: ${dueList(user).filter(d => d.r.next <= today()).length}</p></a>
+      <a href="#count" class="module"><span class="emoji">🔢</span><h2>Animal count</h2><p>Record additions and reductions</p></a>
+      <a href="#reports" class="module"><span class="emoji">📊</span><h2>Reports</h2><p>Deaths, animals and food stock</p></a>
+      <a href="#tasks" class="module"><span class="emoji">✅</span><h2>Tasks</h2><p>${taskDue} due or overdue · ${user.tasks.filter(t => !t.done).length} open</p></a>
+      <a href="#finance" class="module"><span class="emoji">💰</span><h2>Finances</h2><p>Track income, expenses and balance</p></a>
+      <a href="#production" class="module"><span class="emoji">🥛</span><h2>Production</h2><p>Log milk, eggs and other products</p></a>
+      <a href="#sales" class="module"><span class="emoji">🧾</span><h2>Sales</h2><p>Record sales and customer payments</p></a>
+      <a href="#customers" class="module"><span class="emoji">👥</span><h2>Customers</h2><p>Who owes what — pending payments</p></a>
+      <a href="#weather" class="module"><span class="emoji">🌦️</span><h2>Weather</h2><p>${user.weatherLocation ? `Forecast for ${esc(user.weatherLocation)}` : 'Check a city forecast'}</p></a>
+      <a href="#backup" class="module"><span class="emoji">💾</span><h2>Backup</h2><p>Protect all your farm records</p></a></div>
+    ${taskDue ? `<div class="alert soft"><strong>Task reminders:</strong> ${taskDue} task(s) due today or overdue. <a href="#tasks">Review tasks</a></div>` : ''}
+    ${tips.length ? `<div class="alert soft"><strong>Smart insights</strong><ul>${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+    ${low.length ? `<div class="alert soft"><strong>Low stock:</strong> ${low.map(({ g, i }) => `${esc(i.name)} for ${esc(g.name)} (${num(i.qty)} ${esc(i.unit)})`).join(', ')}</div>` : ''}
+    <section class="panel"><div class="row between"><h2>Your animals</h2><a class="btn" href="#farms">Edit farm selection</a></div>
+      <div class="animals">${groups.map(g => `<div class="animal"><span class="emoji">${g.farm.icon}</span><div><strong>${esc(g.name)}</strong><small>${g.farm.name}</small>
+        <p>${user.counts[g.id]?.length ? `${num(countOf(user, g.id))} ${g.farm.unit}` : 'Count not entered'}</p></div></div>`).join('')}</div></section>`;
+}
+
+/* ===== Router ===== */
+const App = {
+  last: null,
+  views: { dashboard: dashboardView, stock: stockView, health: healthView, count: countView, reports: reportsView, tasks: tasksView, finance: financeView, production: productionView, sales: salesView, customers: customersView, weather: weatherView, backup: backupView },
+  render() {
+    const root = $('#app'), user = Store.user();
+    let page = location.hash.slice(1) || 'login';
+    const go = p => { if (location.hash !== '#' + p) location.replace('#' + p); };
+    if (!user) {
+      draft = null; this.last = null;
+      if (page !== 'register') { go('login'); page = 'login'; }
+      return authView(root, page);
+    }
+    if (!user.farms) { go('farms'); page = 'farms'; }
+    else if (page !== 'farms' && !this.views[page]) { go('dashboard'); page = 'dashboard'; }
+    if (page !== 'farms') draft = null;
+    const links = [['dashboard', t(user, 'dashboard')], ['stock', t(user, 'stock')], ['health', t(user, 'health')], ['count', t(user, 'count')], ['reports', t(user, 'reports')], ['tasks', t(user, 'tasks')], ['finance', t(user, 'finance')], ['production', t(user, 'production')], ['sales', t(user, 'sales')], ['customers', t(user, 'customers')], ['weather', t(user, 'weather')], ['backup', t(user, 'backup')]];
+    root.innerHTML = `<header class="top"><a class="brand" href="#dashboard">🌱 FarmSphere AI</a>
+      ${user.farms ? `<nav aria-label="Main">${links.map(([id, t]) => `<a href="#${id}" ${page === id ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>` : ''}
+      <span style="display:flex;gap:6px;align-items:center"><select id="lang" aria-label="Language" style="padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)"><option value="en" ${user.lang !== 'hi' ? 'selected' : ''}>EN</option><option value="hi" ${user.lang === 'hi' ? 'selected' : ''}>हिं</option></select>
+      <button class="btn" id="logout">${t(user, 'logout')}</button></span></header><main class="page"></main>`;
+    $('#lang', root).onchange = e => { Store.update(u => (u.lang = e.target.value)); App.render(); };
+    $('#logout').onclick = () => { const d = Store.all(); d.session = null; Store.write(d); draft = null; RF = null; location.hash = '#login'; };
+    const main = $('.page');
+    (page === 'farms' ? farmsView : this.views[page])(main);
+    if (page !== this.last) { this.last = page; main.tabIndex = -1; main.focus({ preventScroll: true }); } // keyboard and screen-reader users land on the new page
+  }
+};
+addEventListener('hashchange', () => { App.render(); scrollTo(0, 0); });
+
+/* ===== Offline indicator (everything except Weather works offline) ===== */
+const netBadge = document.createElement('div');
+netBadge.className = 'netbadge';
+netBadge.setAttribute('role', 'status');
+document.body.appendChild(netBadge);
+const setNet = () => {
+  netBadge.textContent = navigator.onLine ? '' : '⚠ You are offline. Everything except Weather still works and saves on this device.';
+  netBadge.classList.toggle('show', !navigator.onLine);
+};
+addEventListener('online', setNet);
+addEventListener('offline', setNet);
+setNet();
+
+App.render();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
